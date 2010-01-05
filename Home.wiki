@@ -32,7 +32,7 @@ Boring features such as scoring, menus and a nice user interface are not impleme
 
 === Levels ===
 
-Several levels are available. You can specify which one you want to play on the command line:
+[[http://bitbucket.org/maghoff/snygg/src/tip/levels/|Several levels]] are available. You can specify which one you want to play on the command line:
 
 {{{
 #!bash
