@@ -4,3 +4,39 @@ View in-game video:
 
 [[http://www.youtube.com/watch?v=SjBvDbW-EK4|{{http://imgur.com/4SuNUl.png|}}]]
 
+== Features ==
+
+=== 360° gameplay ===
+
+In this game, the snake is controlled by left and right only (space to spawn).
+
+=== Snakeskin ===
+
+This is a snake. Here is a close-up of the skin:
+
+{{http://imgur.com/i6dBS.png|Snakeskin}}
+
+Technically, this is achieved with a custom GLSL shader. The geometry is entirely flat, but the shader gives it depth.
+
+=== Blood ===
+
+When the snake dies, it spills all its blood. Adjacent blood pools will flow into each other:
+
+{{http://imgur.com/mDKU2l.png|Blood pool}}
+
+Technically, this is also achieved with a custom GLSL shader. This one implements [[http://en.wikipedia.org/wiki/Metaballs|Metaballs]] and gets its parameters in a one dimensional texture.
+
+=== Boring features ===
+
+Boring features such as scoring, menus and a nice user interface are not implemented.
+
+=== Levels ===
+
+Several levels are available. You can specify which one you want to play on the command line:
+
+{{{
+#!bash
+./src/snygg levels/circus.lua
+}}}
+
+The levels are written in lua with an entirely undocumented API. Good luck creating new levels, it is not really hard :)
