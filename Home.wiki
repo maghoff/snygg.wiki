@@ -16,7 +16,7 @@ This is a snake. Here is a close-up of the skin:
 
 {{http://imgur.com/YUwnG.png|Snakeskin}}
 
-Technically, this is achieved with a custom GLSL shader. The geometry is entirely flat, but the shader gives it depth.
+Technically, this is achieved with a custom [[http://bitbucket.org/maghoff/snygg/src/tip/skins/snakeskin/|GLSL shader]]. The geometry is entirely flat, but the shader gives it depth.
 
 === Blood ===
 
@@ -24,7 +24,7 @@ When the snake dies, it spills all its blood. Adjacent blood pools will flow int
 
 {{http://imgur.com/YhH9a.png|Blood pool}}
 
-Technically, this is also achieved with a custom GLSL shader. This one implements [[http://en.wikipedia.org/wiki/Metaballs|Metaballs]] and gets its parameters in a one dimensional texture.
+Technically, this is also achieved with a custom [[http://bitbucket.org/maghoff/snygg/src/tip/skins/snakeskin/|GLSL shader]]. This shader implements [[http://en.wikipedia.org/wiki/Metaballs|Metaballs]] and gets its parameters in a one dimensional texture.
 
 === Boring features ===
 
