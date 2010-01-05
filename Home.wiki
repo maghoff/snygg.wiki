@@ -28,7 +28,7 @@ Technically, this is also achieved with a custom GLSL shader. This one implement
 
 === Boring features ===
 
-Boring features such as scoring, menus and a nice user interface are not implemented.
+Boring features such as scoring, menus and a nice user interface are not implemented. Also, all non-implemented features are deemed boring.
 
 === Levels ===
 
@@ -39,4 +39,4 @@ Several levels are available. You can specify which one you want to play on the 
 ./src/snygg levels/circus.lua
 }}}
 
-The levels are written in lua with an entirely undocumented API. Good luck creating new levels, it is not really hard :)
+The levels are written in lua with an entirely undocumented API. However, it is not too hard to create new levels anyway. Good luck! :)
