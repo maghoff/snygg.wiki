@@ -4,7 +4,7 @@ This page describes what you need to know in order to write your own levels for 
 
 === Overview ===
 
-The boards are created by executing a [[http://www.lua.org/|lua]] script, usually located in the [[/maghoff/snygg/src/tip/levels/|"levels" directory]]. The easiest approach to making your own levels is probably to copy and manipulate the ones already there.
+At runtime, the boards are created by executing a [[http://www.lua.org/|lua]] script, usually located in the [[/maghoff/snygg/src/tip/levels/|"levels" directory]]. The easiest approach to making your own levels is probably to copy and manipulate the ones already there.
 
 The function create_board() is executed, and it must return a complete description of the playing board. A board consists of wall segments described below. These are mostly lines and arcs – mostly – but sometimes you need segment_sequence in order to collect several segments in one object.
 
