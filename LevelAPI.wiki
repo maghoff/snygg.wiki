@@ -1,0 +1,55 @@
+== Level API ==
+
+This page describes what you need to know in order to write your own levels for Snygg.
+
+=== Fundamental truths ===
+
+ * The snake spawns at (0, -40) and has the direction vector (0, 1). That is: it moves in the upward direction on screen.
+ * create_board() will be called to create the playing board. Is must return a segment, usually a segment_sequence, which describes the entire board. (See [[http://bitbucket.org/maghoff/snygg/src/tip/levels/circus.lua|circus.lua]] for an example where it is not a segment_sequence)
+
+=== Types ===
+
+Several types are available:
+
+ * rect: A rectangle aligned with the screen
+ ** Constructor: rect(x1, y1, x2, y2)
+ ** Attributes: float x1, y1, x2, y2
+ ** Methods:
+ *** float left(): x1
+ *** float top(): y1
+ *** float right(): x2
+ *** float bottom(): y2
+ *** float width(): x2 - x1
+ *** float height(): y2 - y1
+
+ * vec: A two-dimensional vector
+ ** Constructor: vec(x, y)
+ ** For a vec instance //v// use x(//v//) and y(//v//) to read its x and y values, respectively
+ ** Methods:
+ *** float length()
+ ** Operators:
+ *** Addition, +
+ *** Multiplication, *, with a scalar (float)
+
+ * segment: Base-class for line, arc and segment_sequence
+ ** Methods:
+ *** vec get_head_pos()
+ *** vec get_tail_pos()
+
+ * line: A line segment, to represent straight walls in the board
+ ** Constructor: line(vec start, vec dir, float length)
+ *** start: One end of the line segment
+ *** dir: The direction of the line. This must be a unit vector
+ *** length: The length of the line segment
+
+ * arc: A [[http://en.wikipedia.org/wiki/Arc_(geometry)|circular arc]], to represent turns in the walls of the board
+ ** Constructor: arc(vec center, float radius, float begin, float end, float dir)
+ *** center: The center of the circle that this arc is a piece of
+ *** radius: The radius of the aforementioned circle
+ *** begin, end: The angles in radians, usually between 0 and 2π, for the limits of the arc
+ *** dir: This is not significant for boards, but it is supposed to be (begin > end ? 1 : -1). (This is not necessarily possible to determine automatically, because begin and end may be equal. One again; only when this segment is part of a snake)
+
+ * segment_sequence: A collection of several segments
+ ** Constructor: segment_sequence()
+ ** Methods:
+ *** push_back(segment)
