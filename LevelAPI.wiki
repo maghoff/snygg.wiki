@@ -65,3 +65,5 @@ Several types are available:
  ** Constructor: segment_sequence()
  ** Methods:
  *** push_back(segment)
+
+There are also some utility functions available in [[/maghoff/snygg/src/tip/levels/util.lua|util.lua]]. Use {{{require "levels/util"}}} in order to get access to these. See the source of [[/maghoff/snygg/src/tip/levels/util.lua|util.lua]] for documentation.
