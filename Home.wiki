@@ -10,6 +10,17 @@ View in-game video:
 
 In this game, the snake is controlled by left and right only (space to spawn).
 
+=== Make your own levels ===
+
+[[http://bitbucket.org/maghoff/snygg/src/tip/levels/|Several levels]] are available. You can specify which one you want to play on the command line:
+
+{{{
+#!bash
+./src/snygg levels/circus.lua
+}}}
+
+The levels are written in lua as documented in [[LevelAPI]].
+
 === Snakeskin ===
 
 This is a snake. Here is a close-up of the skin:
@@ -29,14 +40,3 @@ Technically, this is also achieved with a custom [[http://bitbucket.org/maghoff/
 === Boring features ===
 
 Boring features such as scoring, menus and a nice user interface are not implemented. Also, any other non-implemented feature is deemed boring.
-
-=== Levels ===
-
-[[http://bitbucket.org/maghoff/snygg/src/tip/levels/|Several levels]] are available. You can specify which one you want to play on the command line:
-
-{{{
-#!bash
-./src/snygg levels/circus.lua
-}}}
-
-The levels are written in lua with an entirely undocumented API. However, it is not too hard to create new levels anyway. Good luck! :)
