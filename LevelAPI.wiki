@@ -2,6 +2,14 @@
 
 This page describes what you need to know in order to write your own levels for Snygg.
 
+=== Overview ===
+
+The boards are created by executing a [[http://www.lua.org/|lua]] script, usually located in the [[/maghoff/snygg/src/tip/levels/|"levels"-directory]]. The easiest approach to making your own levels is probably to copy and manipulate the ones already there.
+
+The function create_board() is executed, and it must return a complete description of the playing board. A board consists of wall segments described below. These are mostly lines and arcs – mostly – but sometimes you need segment_sequence in order to collect several segments in one object.
+
+The board should consist only of closed loops of segments. This is required to facilitate the automatic placement of the white dots the snake eats. The [[http://en.wikipedia.org/wiki/Winding_number|winding number]] is used to determine whether a given point is within or outside of the board. This, in turn, means that any segment should be connected to another segment at both the head and tail. In other words, segments should only be parts of closed loops of segments. If this is not fulfilled, white dots may be placed in unreachable parts of the level, or never be placed in some reachable areas.
+
 === Fundamental truths ===
 
  * The levels are written in [[http://www.lua.org/|lua]].
@@ -51,7 +59,7 @@ Several types are available:
  *** center: The center of the circle that this arc is a piece of
  *** radius: The radius of the aforementioned circle
  *** begin, end: The angles in radians, usually between 0 and 2π, for the limits of the arc
- *** dir: This is not significant for boards, but it is supposed to be (begin > end ? 1 : -1). (This is not necessarily possible to determine automatically, because begin and end may be equal. One again; only when this segment is part of a snake)
+ *** dir: This is not significant for boards, but it is supposed to be (begin > end ? 1 : -1). This is not necessarily possible to determine automatically, because begin and end may be equal. One again; only when this segment is part of a snake
 
  * segment_sequence: A collection of several segments
  ** Constructor: segment_sequence()
