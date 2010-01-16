@@ -23,7 +23,7 @@ The board should consist only of closed loops of segments. This is required to f
 
 Several types are available:
 
- * rect: A rectangle aligned with the screen
+ * rect: A rectangle aligned with the screen. To this class, positive y direction is up on the screen. This is the opposite of the rest of the game.
  ** Constructor: rect(x1, y1, x2, y2)
  ** Attributes: float x1, y1, x2, y2
  ** Methods:
