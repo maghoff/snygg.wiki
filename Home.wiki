@@ -2,7 +2,7 @@
 
 View in-game video:
 
-[[http://www.youtube.com/watch?v=SjBvDbW-EK4|{{http://imgur.com/4SuNUl.png|}}]]
+[[http://www.youtube.com/watch?v=VBy6sxSB8vw|{{http://imgur.com/G5PN2l.jpg|}}]]
 
 == Features ==
 
@@ -25,7 +25,7 @@ The levels are written in lua as documented in [[LevelAPI]].
 
 This is a snake. Here is a close-up of the skin:
 
-{{http://imgur.com/YUwnG.png|Snakeskin}}
+{{http://imgur.com/4sG7i.png|Snakeskin}}
 
 Technically, this is achieved with a custom [[http://bitbucket.org/maghoff/snygg/src/tip/skins/snakeskin/|GLSL shader]]. The geometry is entirely flat, but the shader gives it depth.
 
