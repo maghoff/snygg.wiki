@@ -8,7 +8,7 @@ At runtime, the boards are created by executing a [[http://www.lua.org/|lua]] sc
 
 The function create_board() is executed, and it must return a complete description of the playing board. A board consists of wall segments described below. These are mostly lines and arcs – mostly – but sometimes you need segment_sequence in order to collect several segments in one object.
 
-The board should consist only of closed loops of segments. This is required to facilitate the automatic placement of the white dots the snake eats. The [[http://en.wikipedia.org/wiki/Winding_number|winding number]] is used to determine whether a given point is within or outside of the board. This, in turn, means that any segment should be connected to another segment at both the head and tail. In other words, segments should only be parts of closed loops of segments. If this is not fulfilled, white dots may be placed in unreachable parts of the level, or never be placed in some reachable areas.
+Any segment sequence that does not start and end at the same spot is open. Any open segment sequence must be wrapped in an open_segment-object. This is required to facilitate the automatic placement of the white dots the snake eats. The [[http://en.wikipedia.org/wiki/Winding_number|winding number]] is used to determine whether a given point is within or outside of the board. This calculation requires that the game knows whether a given segment sequence is open or closed.
 
 === Fundamental truths ===
 
@@ -65,5 +65,8 @@ Several types are available:
  ** Constructor: segment_sequence()
  ** Methods:
  *** push_back(segment)
+
+ * open_segment: A wrapper to indicate that the given segment or segment sequence is open
+ ** Constructor: open_segment(segment)
 
 There are also some utility functions available in [[/maghoff/snygg/src/tip/levels/util.lua|util.lua]]. Use {{{require "levels/util"}}} in order to get access to these. See the source of [[/maghoff/snygg/src/tip/levels/util.lua|util.lua]] for documentation.
