@@ -59,7 +59,7 @@ Several types are available:
  *** center: The center of the circle that this arc is a piece of
  *** radius: The radius of the aforementioned circle
  *** begin, end: The angles in radians, usually between 0 and 2π, for the limits of the arc
- *** dir: This is not significant for boards, but it is supposed to be (end > begin ? 1 : -1). This is not necessarily possible to determine automatically, because begin and end may be equal. One again; only when this segment is part of a snake. You can put 0 here, if you like.
+ *** dir: (end > begin ? 1 : -1). This could often be determined automatically, but is not necessarily possible because begin and end may be equal. The dir is only significant if the arc is at the end of an open segment sequence.
 
  * segment_sequence: A collection of several segments
  ** Constructor: segment_sequence()
