@@ -17,7 +17,7 @@ Any segment sequence that does not start and end at the same spot is open. Any o
  * To play snygg with a custom level, execute "./src/snygg levels~///something//.lua"
  * The snake spawns at (0, -40) and has the direction vector (0, 1). That is: it moves in the upward direction on screen.
  * create_board() will be called to create the playing board. It must return a segment, usually a segment_sequence, which describes the entire board. (See [[/maghoff/snygg/src/tip/levels/circus.lua|circus.lua]] for an example where it is not a segment_sequence)
- * The walls (and the snake) has a thickness of 5 units.
+ * The walls (and the snake) have a thickness of 5 units.
 
 === Reference documentation ===
 
