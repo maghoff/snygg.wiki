@@ -43,7 +43,7 @@ Several types are available:
  *** Addition, +
  *** Multiplication, *, with a scalar (float)
 
- * segment: Base-class for line, arc and segment_sequence
+ * segment: Base-class for line, arc, segment_sequence and open_segment
  ** Methods:
  *** vec get_head_pos()
  *** vec get_tail_pos()
