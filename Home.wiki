@@ -16,7 +16,7 @@ In this game, the snake is controlled by left and right only (space to spawn).
 
 {{{
 #!bash
-./src/snygg levels/circus.lua
+snygg circus.lua
 }}}
 
 The levels are written in lua as documented in [[LevelAPI]].
