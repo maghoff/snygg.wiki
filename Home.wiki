@@ -1,6 +1,8 @@
 == Snygg ==
 
-View in-game video:
+{{/maghoff/snygg/downloads/snakeskin-overview-600px.png|Overview of snygg}}
+
+View outdated in-game video:
 
 [[http://www.youtube.com/watch?v=VBy6sxSB8vw|{{http://imgur.com/eazOJ.png|}}]]
 
