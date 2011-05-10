@@ -6,9 +6,7 @@ This page describes what you need to know in order to write your own levels for 
 
 At runtime, the boards are created by executing a [[http://www.lua.org/|lua]] script, usually located in the [[/maghoff/snygg/src/tip/levels/|"levels" directory]]. The easiest approach to making your own levels is probably to copy and manipulate the ones already there.
 
-The function create_board() is executed, and it must return a complete description of the playing board. A board consists of wall segments described below. These are mostly lines and arcs – mostly – but sometimes you need segment_sequence in order to collect several segments in one object.
-
-Any segment sequence that does not start and end at the same spot is open. Any open segment sequence must be wrapped in an open_segment-object. This is required to facilitate the automatic placement of the white dots the snake eats. The [[http://en.wikipedia.org/wiki/Winding_number|winding number]] is used to determine whether a given point is within or outside of the board. This calculation requires that the game knows whether a given segment sequence is open or closed.
+The function create_board() is executed, and it must return a complete description of the playing board in the form of a {{{segment_heap}}}-instance. A board consists of wall segments -- lines and arcs -- described below.
 
 === Fundamental truths ===
 
@@ -16,57 +14,28 @@ Any segment sequence that does not start and end at the same spot is open. Any o
  * Level files can be named anything and placed anywhere, but you might want to call it "//something//.lua" and place it in the [[/maghoff/snygg/src/tip/levels/|"levels" directory]]. This will give you predictable syntax highlighting and access to [[/maghoff/snygg/src/tip/levels/util.lua|util.lua]].
  * To play snygg with a custom level, execute "./src/snygg levels~///something//.lua"
  * The snake spawns at (0, -40) and has the direction vector (0, 1). That is: it moves in the upward direction on screen.
- * create_board() will be called to create the playing board. It must return a segment, usually a segment_sequence, which describes the entire board. (See [[/maghoff/snygg/src/tip/levels/circus.lua|circus.lua]] for an example where it is not a segment_sequence)
+ * create_board() will be called to create the playing board. It must return a {{{segment_heap}}}-instance.
  * The walls (and the snake) have a thickness of 5 units.
 
 === Reference documentation ===
 
 Several types are available:
 
- * rect: A rectangle aligned with the screen. To this class, positive y direction is down on the screen. This is the opposite of the rest of the game.
- ** Constructor: rect(x1, y1, x2, y2)
- ** Attributes: float x1, y1, x2, y2
- ** Methods:
- *** float left(): x1
- *** float top(): y1
- *** float right(): x2
- *** float bottom(): y2
- *** float width(): x2 - x1
- *** float height(): y2 - y1
-
  * vec: A two-dimensional vector
  ** Constructor: vec(x, y)
- ** For a vec instance //v// use x(//v//) and y(//v//) to read its x and y values, respectively
  ** Methods:
+ *** float x()
+ *** float y()
  *** float length()
  ** Operators:
  *** Addition, +
  *** Multiplication, *, with a scalar (float)
 
- * segment: Base-class for line, arc, segment_sequence and open_segment
+ * segment_heap: A class for building a board
  ** Methods:
- *** vec get_head_pos()
- *** vec get_tail_pos()
+ *** line(vec A, vec B): Add a line from A to B to the board
+ *** line(float A_x, float A_y, float B_x, float B_y): A convenience overload
+ *** arc(vec center, float radius, float begin, float end): Add a [[http://en.wikipedia.org/wiki/Arc_(geometry)|circular arc]] to the board, to represent turns in the walls
+ *** arc(float center_x, float center_y, float radius, float begin, float end): A convenience overload
 
- * line: A line segment, to represent straight walls in the board
- ** Constructor: line(vec start, vec dir, float length)
- *** start: One end of the line segment
- *** dir: The direction of the line. This must be a unit vector
- *** length: The length of the line segment
-
- * arc: A [[http://en.wikipedia.org/wiki/Arc_(geometry)|circular arc]], to represent turns in the walls of the board
- ** Constructor: arc(vec center, float radius, float begin, float end, float dir)
- *** center: The center of the circle that this arc is a piece of
- *** radius: The radius of the aforementioned circle
- *** begin, end: The angles in radians, usually between 0 and 2π, for the limits of the arc
- *** dir: (end > begin ? 1 : -1). This could often be determined automatically, but is not necessarily possible because begin and end may be equal. The dir is only significant if the arc is at the end of an open segment sequence.
-
- * segment_sequence: A collection of several segments
- ** Constructor: segment_sequence()
- ** Methods:
- *** push_back(segment)
-
- * open_segment: A wrapper to indicate that the given segment or segment sequence is open
- ** Constructor: open_segment(segment)
-
-There are also some utility functions available in [[/maghoff/snygg/src/tip/levels/util.lua|util.lua]]. Use {{{require "levels/util"}}} in order to get access to these. See the source of [[/maghoff/snygg/src/tip/levels/util.lua|util.lua]] for documentation.
+Instead of creating a {{{segment_heap}}} directly, it might be more convenient to create a {{{util_heap}}} from [[/maghoff/snygg/src/tip/levels/util.lua|util.lua]]. Use {{{require "levels/util"}}} in order to get access to it. See the source of [[/maghoff/snygg/src/tip/levels/util.lua|util.lua]] for more details.
