@@ -12,7 +12,7 @@ The function create_board() is executed, and it must return a complete descripti
 
  * The levels are written in [[http://www.lua.org/|lua]].
  * Level files can be named anything and placed anywhere, but you might want to call it "//something//.lua" and place it in the [[/maghoff/snygg/src/tip/levels/|"levels" directory]]. This will give you predictable syntax highlighting and access to [[/maghoff/snygg/src/tip/levels/util.lua|util.lua]].
- * To play snygg with a custom level, execute "./src/snygg levels~///something//.lua"
+ * To play snygg with a custom level, execute "snygg //something//.lua" or "snygg //full-path-to//~///something//.lua"
  * The snake spawns at (0, -40) and has the direction vector (0, 1). That is: it moves in the upward direction on screen.
  * create_board() will be called to create the playing board. It must return a {{{segment_heap}}}-instance.
  * The walls (and the snake) have a thickness of 5 units.
@@ -38,4 +38,4 @@ Several types are available:
  *** arc(vec center, float radius, float begin, float end): Add a [[http://en.wikipedia.org/wiki/Arc_(geometry)|circular arc]] to the board, to represent turns in the walls. {{{begin}}} and {{{end}}} are the angles at which the arc starts and stops, in radians.
  *** arc(float center_x, float center_y, float radius, float begin, float end): A convenience overload
 
-Instead of creating a {{{segment_heap}}} directly, it might be more convenient to create a {{{util_heap}}} from [[/maghoff/snygg/src/tip/levels/util.lua|util.lua]]. Use {{{require "levels/util"}}} in order to get access to it. See the source of [[/maghoff/snygg/src/tip/levels/util.lua|util.lua]] for more details.
+Instead of creating a {{{segment_heap}}} directly, it might be more convenient to create a {{{util_heap}}} from [[/maghoff/snygg/src/tip/levels/util.lua|util.lua]]. Use {{{require "util"}}} in order to get access to it. See the source of [[/maghoff/snygg/src/tip/levels/util.lua|util.lua]] for more details.
