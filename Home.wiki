@@ -33,7 +33,7 @@ Technically, this is achieved with a custom [[http://bitbucket.org/maghoff/snygg
 
 When the snake dies, it spills all its blood. Adjacent blood pools will flow into each other:
 
-{{http://imgur.com/YhH9a.png|Blood pool}}
+{{/maghoff/snygg/downloads/blood.png|Blood pool}}
 
 Technically, this is also achieved with a custom [[http://bitbucket.org/maghoff/snygg/src/tip/skins/snakeskin/|GLSL shader]]. This shader implements [[http://en.wikipedia.org/wiki/Metaballs|Metaballs]] and gets its parameters in a one dimensional texture.
 
