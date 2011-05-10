@@ -35,7 +35,7 @@ Several types are available:
  ** Methods:
  *** line(vec A, vec B): Add a line from A to B to the board
  *** line(float A_x, float A_y, float B_x, float B_y): A convenience overload
- *** arc(vec center, float radius, float begin, float end): Add a [[http://en.wikipedia.org/wiki/Arc_(geometry)|circular arc]] to the board, to represent turns in the walls
+ *** arc(vec center, float radius, float begin, float end): Add a [[http://en.wikipedia.org/wiki/Arc_(geometry)|circular arc]] to the board, to represent turns in the walls. {{{begin}}} and {{{end}}} are the angles at which the arc starts and stops, in radians.
  *** arc(float center_x, float center_y, float radius, float begin, float end): A convenience overload
 
 Instead of creating a {{{segment_heap}}} directly, it might be more convenient to create a {{{util_heap}}} from [[/maghoff/snygg/src/tip/levels/util.lua|util.lua]]. Use {{{require "levels/util"}}} in order to get access to it. See the source of [[/maghoff/snygg/src/tip/levels/util.lua|util.lua]] for more details.
