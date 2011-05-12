@@ -6,11 +6,18 @@ When a snake crashes into something in the game, it will leave a blood pool prop
 
 The algorithm used to achieve this effect is called [[http://en.wikipedia.org/wiki/Metaballs|Metaballs]].
 
-In the simplest case, the 2D metaballs effect is calculated by visiting each pixel and calculating some function of the distance between the pixel and the center of each ball. These values are then summed up for each pixel, and if the total influence by all the balls exceeds some threshold the pixel is colored. To allow for differently sized blood pools, the implementation in this game uses a function with an additional size parameter.
+In the simplest case, the 2D metaballs effect is calculated by visiting each pixel and calculating some function -- the metaball function -- of the distance between the pixel and the center of each ball. These values are then summed up for each pixel, and if the total influence by all the balls exceeds (or fall below, depending on the function) some threshold the pixel is colored. To allow for differently sized blood pools, the implementation in this game uses a function with an additional size parameter.
 
-This is a non-trivial amount of calculation that has to happen for each pixel in every frame, with every extra ball adding an extra multiple of complexity. Hence, Metaballs is considered an expensive effect. In this game, however, we get it working with an ever increasing amount of balls without losing performance.
+This is a non-trivial amount of calculation for each pixel in every frame, with every extra ball adding an extra multiple of complexity. Hence, Metaballs is considered an expensive effect. In this game, however, we get it working with an ever increasing amount of balls without losing performance. Let's look at how this is achieved.
 
 Usually when seeing Metaballs, all the balls move for each new frame, like this:
 
 [[http://www.youtube.com/watch?v=VqLGawWTFN8|{{/maghoff/snygg/downloads/android-metaballs.jpg|Android Metaballs}}]]
 
+However, in this game the balls never move. They do animate when growing initially, and there is also change when new blood pools are spawned. So, while there can be many balls, there will never be much change. How can we optimize for this?
+
+The immediately obvious suggestion is to store the result from the previous frame and only recalculate if something has changed since the then. This would absolutely make the game playable, but it would introduce sudden jerkiness for several seconds whenever a new blood pool would animate in.
+
+The real trick is to store something that is possible to //augment with just what has changed// since the last time, entirely avoiding recalculating from scratch at any time. My brother realized that storing the result of the metaball-function for every pixel before the threshold test makes this optimization possible. The [[/maghoff/snygg/src/tip/src/metaballs.cpp|Metaballs renderer]] keeps a 2D texture with the previous result of the metaball-function along with the set of metaballs that produced this result. When a new frame is rendered, the sets of metaballs are compared, and the influence of new metaballs is added while the influence of balls that have disappeared is subtracted. The actual calculations are delegated to the GPU in [[/maghoff/snygg/src/tip/skins/snakeskin/mb_function.glsl|a GLSL shader]]. For the sake of this calculation, balls that have changed size are considered to have disappeared as their old size and reappeared bigger.
+
+[[/maghoff/snygg/src/tip/skins/snakeskin/mb_mapping.glsl|Another GLSL shader]] takes care of mapping from the metaball function results to what ends up on the screen. For added realism, this shader applies bump mapping as well. That is a topic for another time.
