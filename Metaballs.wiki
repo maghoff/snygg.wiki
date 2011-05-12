@@ -1,0 +1,16 @@
+=== Metaballs ===
+
+When a snake crashes into something in the game, it will leave a blood pool proportional in area to the size of the snake. When blood pools become close, adjacent pools will flow into each other, like in this screen shot:
+
+{{/maghoff/snygg/downloads/blood.png|Blood pool}}
+
+The algorithm used to achieve this effect is called [[http://en.wikipedia.org/wiki/Metaballs|Metaballs]].
+
+In the simplest case, the 2D metaballs effect is calculated by visiting each pixel and calculating some function of the distance between the pixel and the center of each ball. These values are then summed up for each pixel, and if the total influence by all the balls exceeds some threshold the pixel is colored. To allow for differently sized blood pools, the implementation in this game uses a function with an additional size parameter.
+
+This is a non-trivial amount of calculation that has to happen for each pixel in every frame, with every extra ball adding an extra multiple of complexity. Hence, Metaballs is considered an expensive effect. In this game, however, we get it working with an ever increasing amount of balls without losing performance.
+
+Usually when seeing Metaballs, all the balls move for each new frame, like this:
+
+[[http://www.youtube.com/watch?v=VqLGawWTFN8|{{/maghoff/snygg/downloads/android-metaballs.jpg|Android Metaballs}}]]
+
